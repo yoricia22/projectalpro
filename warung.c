@@ -84,7 +84,7 @@ void muatData(void) {
     if (f) {
         Menu m;
         while (nMenu < MAX_MENU &&
-               fscanf(f, " %d|%49[^|]|%d|%d", &m.id, m.nama, &m.harga, &m.stok) == 4)
+              fscanf(f, " %d|%49[^|]|%d|%d", &m.id, m.nama, &m.harga, &m.stok) == 4)
             menu[nMenu++] = m;
         fclose(f);
     }
@@ -93,9 +93,9 @@ void muatData(void) {
     if (f) {
         Transaksi t;
         while (nTrans < MAX_TRANS &&
-               fscanf(f, " %d|%10[^|]|%7[^|]|%49[^|]|%d|%d|%d|%29[^\n]", &t.id, t.tanggal,
-                      t.jenis, t.keterangan, &t.idMenu, &t.jumlah, &t.total,
-                      t.user) == 8)
+               fscanf(f, " %d|%10[^|]|%7[^|]|%49[^|]|%d|%d|%d|%29[^\n]",
+               &t.id, t.tanggal, t.jenis, t.keterangan,
+               &t.idMenu, &t.jumlah, &t.total, t.user) == 8)
             trans[nTrans++] = t;
         fclose(f);
     }
@@ -104,8 +104,9 @@ void muatData(void) {
     if (f) {
         Akun a;
         while (nAkun < MAX_AKUN &&
-               fscanf(f, " %29[^|]|%29[^|]|%49[^\n]", a.user, a.pass, a.nama) == 3)
-            akun[nAkun++] = a;
+               fscanf(f, " %29[^|]|%29[^|]|%49[^\n]",
+                a.user, a.pass, a.nama) == 3)
+          akun[nAkun++] = a;
         fclose(f);
     }
 }
@@ -323,6 +324,7 @@ void tanggalHariIni(char *hasil) {
 
     now = time(NULL);
     strftime(hasil, 11, "%d-%m-%Y", localtime(&now));
+
 }
 
 void jual(const char *user) {
@@ -532,20 +534,45 @@ void ubahAtauHapusAkun(void) {
 
 /* ========================= DASHBOARD ========================= */
 void tambahStok(void) {
-    int i;
+    int i, tambahan;
 
     lihatMenu();
     if (nMenu == 0) return;
 
-    i = cariMenu(bacaAngka("ID menu: ", 1, 100000));   /* searching */
+    i = cariMenu(bacaAngka("ID menu: ", 1, 100000));
+
     if (i < 0) {
         printf("ID tidak ditemukan.\n");
         return;
     }
-    menu[i].stok += bacaAngka("Tambah berapa: ", 1, 10000);
-    simpanMenu();                                      /* file processing */
+
+    printf("Nama menu: %s\n", menu[i].nama);
+    printf("Stok awal: %d\n", menu[i].stok);
+
+    tambahan = bacaAngka("Tambah stok: ", 1, 10000);
+
+    if (menu[i].stok + tambahan > 10000) {
+        printf("Stok maksimal 10000.\n");
+        return;
+    }
+
+    menu[i].stok += tambahan;
+    simpanMenu();
+
     printf("Stok sekarang: %d\n", menu[i].stok);
 }
+
+void rekapHariIni(void) {
+    char hariIni[11];
+
+    tanggalHariIni(hariIni);
+
+    printf("\n===== REKAP KEUANGAN HARI INI =====\n");
+    printf("Tanggal: %s\n", hariIni);
+
+    laporan(hariIni, NULL);
+}
+
 
 void dashboardOwner(void) {
     int pilih;
@@ -555,8 +582,10 @@ void dashboardOwner(void) {
         printf("1. Lihat menu\n2. Tambah menu\n3. Ubah menu\n4. Hapus menu\n");
         printf("5. Cari menu\n6. Urutkan menu\n");
         printf("7. Laporan keuangan\n8. Hapus catatan\n");
-        printf("9. Lihat akun penjaga\n10. Tambah akun penjaga\n11. Ubah/hapus akun penjaga\n12. Tambah stok\n0. Logout\n");
-        pilih = bacaAngka("Pilih: ", 0, 12);
+        printf("9. Lihat akun penjaga\n10. Tambah akun penjaga\n");
+        printf("11. Ubah/hapus akun penjaga\n12. Tambah stok\n");
+        printf("13. Rekap keuangan hari ini\n0. Logout\n");
+        pilih = bacaAngka("Pilih: ", 0, 13);
         switch (pilih) {
             case 1:  lihatMenu();          break;
             case 2:  tambahMenu();         break;
@@ -570,6 +599,8 @@ void dashboardOwner(void) {
             case 10: tambahAkun();         break;
             case 11: ubahAtauHapusAkun();  break;
             case 12: tambahStok();         break;
+            case 13: rekapHariIni();       break;
+
         }
     } while (pilih != 0);
 }

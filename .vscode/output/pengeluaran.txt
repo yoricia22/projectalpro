@@ -1,0 +1,5 @@
+1|20261214|Beli daging sapi|Bahan Baku|600000
+2|20261215|Gas elpiji|Operasional|120000
+3|20261216|Gaji penjaga booth|Gaji|400000
+4|20261218|Beli mie dan sayur|Bahan Baku|150000
+5|20261220|Plastik dan kemasan|Operasional|80000

@@ -1,0 +1,2 @@
+1|Bakso Booth A|Kantin Lantai 1
+2|Bakso Booth B|Kantin Lantai 2

@@ -1,4 +1,5 @@
 # projectalpro
+file yang diakses warung.c
 Sistem Keuangan Warung Bakso & Cilok
 
 Program berbasis terminal (bahasa C) untuk mengelola menu, penjualan, pengeluaran, dan laporan keuangan sebuah warung bakso dan cilok. Program memiliki dua peran:
